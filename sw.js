@@ -1,5 +1,5 @@
 /* Recovery Studio â€” Service worker (solo cuando se sirve por HTTP/HTTPS) */
-const CACHE = 'recovery-studio-v34';
+const CACHE = 'recovery-studio-v36';
 const ASSETS = [
   './',
   './index.html',

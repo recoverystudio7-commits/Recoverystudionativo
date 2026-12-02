@@ -93,10 +93,14 @@
         + '<div class="field"><label>Orden</label><input class="input" name="sortOrder" type="number" value="' + (ex.sortOrder || 0) + '"></div>'
         + '</div>'
         + '<div class="grid grid-2 gap-sm" style="margin-top:10px">'
-        + '<div class="field"><label>Foto inicial (URL)</label><input class="input" name="imageStart" type="url" value="' + U.esc(ex.imageStart || ex.imageUrl || '') + '" placeholder="https://… (inicio)"></div>'
-        + '<div class="field"><label>Foto final (URL)</label><input class="input" name="imageEnd" type="url" value="' + U.esc(ex.imageEnd || '') + '" placeholder="https://… (final)"></div>'
+        + '<div class="field"><label>Foto inicial (URL o captura)</label><input class="input" name="imageStart" type="text" value="' + U.esc(ex.imageStart || ex.imageUrl || '') + '" placeholder="https://… o captura"><input class="input" style="margin-top:6px" type="file" accept="image/*" data-change="library-image-upload" data-target="imageStart"></div>'
+        + '<div class="field"><label>Foto final (URL o captura)</label><input class="input" name="imageEnd" type="text" value="' + U.esc(ex.imageEnd || '') + '" placeholder="https://… o captura"><input class="input" style="margin-top:6px" type="file" accept="image/*" data-change="library-image-upload" data-target="imageEnd"></div>'
         + '<div class="field"><label>GIF animado (URL, opcional)</label><input class="input" name="gifUrl" type="url" value="' + U.esc(ex.gifUrl || '') + '" placeholder="https://… (si hay GIF, se prioriza)"></div>'
         + '<div class="field"><label>Video YouTube (URL)</label><input class="input" name="videoUrl" type="url" value="' + U.esc(ex.videoUrl || '') + '" placeholder="https://www.youtube.com/…"></div>'
+        + '<div class="field"><label>Series</label><input class="input" name="series" value="' + U.esc(ex.series || '') + '" placeholder="Ej. 3-4"></div>'
+        + '<div class="field"><label>Repeticiones</label><input class="input" name="reps" value="' + U.esc(ex.reps || '') + '" placeholder="Ej. 8-12"></div>'
+        + '<div class="field"><label>Peso (kg)</label><input class="input" name="kg" value="' + U.esc(ex.kg || '') + '" placeholder="Ej. 20-40 o %1RM"></div>'
+        + '<div class="field"><label>Descanso</label><input class="input" name="rest" value="' + U.esc(ex.rest || '') + '" placeholder="Ej. 90s, 2min"></div>'
         + '<div class="field" style="display:flex;align-items:center;gap:8px"><label class="check check-boxed" style="flex:1"><input type="checkbox" name="isActive" ' + (ex.isActive ? 'checked' : '') + '><span>Activo / visible</span></label></div>'
         + '</div>'
         + '<div class="field" style="margin-top:10px"><label>Descripción (qué es / para qué sirve)</label><textarea class="input" name="description" rows="2">' + U.esc(ex.description || '') + '</textarea></div>'
@@ -135,6 +139,10 @@
       cues: form.cues.value.trim(),
       commonErrors: form.commonErrors.value.trim(),
       variants: form.variants.value.trim(),
+      series: form.series ? form.series.value.trim() : '',
+      reps: form.reps ? form.reps.value.trim() : '',
+      kg: form.kg ? form.kg.value.trim() : '',
+      rest: form.rest ? form.rest.value.trim() : '',
       isActive: form.isActive.checked,
     };
     try {
@@ -187,6 +195,24 @@
   RS.changes['library-category'] = (el) => {
     ensureUi().libraryCategory = el.value;
     RS.App.render(false);
+  };
+
+  RS.changes['library-image-upload'] = async (input) => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const form = input.closest('form');
+    const targetName = input.dataset.target || 'imageStart';
+    const field = form && form.elements ? form.elements[targetName] : null;
+    if (!field) return;
+    try {
+      const data = await U.compressImage(file, 1600, 0.85);
+      field.value = data;
+      UI.toast('Captura lista; pulsa Guardar ejercicio.', 'success');
+    } catch (e) {
+      UI.toast(e.message || 'No pudimos procesar la imagen.', 'error');
+    } finally {
+      input.value = '';
+    }
   };
 
   RS.Admin.renderLibrary = renderLibrary;

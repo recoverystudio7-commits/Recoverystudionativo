@@ -6461,6 +6461,10 @@
       video_url: item.videoUrl || '',
       is_active: item.isActive !== false,
       sort_order: Number(item.sortOrder) || 0,
+      series: item.series || '',
+      reps: item.reps || '',
+      kg: item.kg || '',
+      rest: item.rest || '',
     };
   }
 
@@ -6646,6 +6650,8 @@
       commonErrors: item.commonErrors || '',
       variants: item.variants || '',
       imageUrl: item.imageUrl || '',
+      imageStart: item.imageStart || '',
+      imageEnd: item.imageEnd || '',
       gifUrl: item.gifUrl || '',
       videoUrl: item.videoUrl || '',
       isActive: item.isActive !== false,
