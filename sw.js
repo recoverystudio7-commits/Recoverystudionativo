@@ -1,5 +1,5 @@
 /* Recovery Studio â€” Service worker (solo cuando se sirve por HTTP/HTTPS) */
-const CACHE = 'recovery-studio-v36';
+const CACHE = 'recovery-studio-v37';
 const ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS = [
   './assets/js/admin-base.js?v=3',
   './assets/js/admin-people.js?v=6',
   './assets/js/admin-money.js?v=5',
+  './assets/js/routine-pdf.js?v=1',
   './assets/js/admin-system.js?v=4',
   './assets/js/content.js?v=4',
   './assets/js/reviews.js?v=5',
